@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Theo doi don hang ban online: ten khach, san pham, gia, trang thai giao hang va doanh thu" />
     <title>So Don Hang Nho — Công cụ online miễn phí, riêng tư</title>
+    <link data-trunk rel="css" href="src/style.css" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
   </head>
   <body>
+    <noscript>Hãy bật JavaScript để trình duyệt nạp WebAssembly.</noscript>
     <div class="app">
       <header class="hero">
         <div class="hero-badge">📋</div>
@@ -14,14 +17,15 @@
         <p class="hero-sub">Đơn nào mới, đơn nào đang gửi, đơn nào xong? Cập nhật một chạm, khỏi quên khách.</p>
         <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
       </header>
-      <main>
+      <main id="app">
+      <p class="card no-print" id="storage-warning" role="alert" hidden></p>
       <section class="card no-print">
         <h2>Thêm đơn hàng</h2>
         <div class="grid grid-2">
-          <div class="field"><label>Tên khách</label><input id="customer" placeholder="VD: Chị Lan"></div>
-          <div class="field"><label>Sản phẩm</label><input id="item" placeholder="VD: Set trà thảo mộc"></div>
-          <div class="field"><label>Số tiền (đ)</label><input type="number" id="price" value="0" min="0" inputmode="numeric"></div>
-          <div class="field"><label>Ghi chú</label><input id="note" placeholder="VD: Giao chiều thứ 7"></div>
+          <div class="field"><label for="customer">Tên khách</label><input id="customer" placeholder="VD: Chị Lan"></div>
+          <div class="field"><label for="item">Sản phẩm</label><input id="item" placeholder="VD: Set trà thảo mộc"></div>
+          <div class="field"><label for="price">Số tiền (đ)</label><input type="number" id="price" value="0" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="note">Ghi chú</label><input id="note" placeholder="VD: Giao chiều thứ 7"></div>
         </div>
         <button class="btn primary" id="btn-add">➕ Thêm đơn</button>
       </section>
@@ -51,6 +55,5 @@
       </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
